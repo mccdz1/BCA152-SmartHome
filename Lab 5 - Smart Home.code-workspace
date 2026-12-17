@@ -1,0 +1,128 @@
+{
+  "folders": [
+    {
+      "name": "Breadboard 1 - WROOM Smart Plug",
+      "path": "Breadboard-1-WROOM-Smart-Plug"
+    },
+    {
+      "name": "Breadboard 2 - WROOM OLED Multisensor",
+      "path": "Breadboard-2-WROOM-OLED-Multisensor"
+    }
+  ],
+  "settings": {
+    "window.title": "Lab 5 - Smart Home | ${activeEditorShort}",
+    "files.exclude": {
+      "**/.pio": true,
+      "**/managed_components": true
+    },
+    "stm32cube-ide-clangd.path": "cube"
+  },
+  "extensions": {
+    "recommendations": [
+      "platformio.platformio-ide"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Lab 5 BB1 - Build",
+        "type": "process",
+        "command": "${env:HOME}/.platformio/penv/bin/pio",
+        "args": [
+          "run"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 1 - WROOM Smart Plug}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Lab 5 BB1 - Monitor",
+        "type": "process",
+        "command": "${env:HOME}/.platformio/penv/bin/pio",
+        "args": [
+          "device",
+          "monitor",
+          "-b",
+          "115200",
+          "-p",
+          "/dev/cu.usbserial-1140"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 1 - WROOM Smart Plug}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Lab 5 BB1 - Upload and monitor",
+        "type": "process",
+        "command": "${env:HOME}/.platformio/penv/bin/pio",
+        "args": [
+          "run",
+          "-t",
+          "upload",
+          "-t",
+          "monitor"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 1 - WROOM Smart Plug}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Lab 5 BB2 - Build",
+        "type": "process",
+        "command": "${env:HOME}/.platformio/penv/bin/pio",
+        "args": [
+          "run"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 2 - WROOM OLED Multisensor}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Lab 5 BB2 - Monitor",
+        "type": "process",
+        "command": "${env:HOME}/.platformio/penv/bin/pio",
+        "args": [
+          "device",
+          "monitor",
+          "-b",
+          "115200",
+          "-p",
+          "/dev/cu.usbserial-0001"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 2 - WROOM OLED Multisensor}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Lab 5 BB2 - Upload and monitor",
+        "type": "process",
+        "command": "${env:HOME}/.platformio/penv/bin/pio",
+        "args": [
+          "run",
+          "-t",
+          "upload",
+          "-t",
+          "monitor"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:Breadboard 2 - WROOM OLED Multisensor}"
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}
